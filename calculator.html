@@ -181,8 +181,8 @@
           // Заменяем × на * для вычисления
           let expression = currentInput.replace(/×/g, "*");
 
-          // Проверяем на деление на ноль
-          if (expression.includes("/0") && !expression.includes("/0.")) {
+          // Проверяем на деление на ноль (только точное /0, не /01, /02, /0.5 и т.д.)
+          if (/\/0(?![\d.])/.test(expression)) {
             currentInput = "Ошибка";
             updateDisplay();
             shouldResetDisplay = true;
